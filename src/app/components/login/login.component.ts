@@ -1,8 +1,9 @@
 import { Component } from "@angular/core";
 import { CommonModule, NgOptimizedImage } from "@angular/common";
+import { HttpErrorResponse } from "@angular/common/http";
 import { Router } from "@angular/router";
 import { FormsModule } from "@angular/forms";
-import { SupabaseAuthService } from "@neatnest/services";
+import { AuthService } from "@neatnest/services";
 import { ArrowsComponent, FooterComponent, fadeInOut } from "@neatnest/common";
 
 @Component({
@@ -20,48 +21,31 @@ export class LoginComponent {
 
   constructor(
     private router: Router,
-    private supabaseAuth: SupabaseAuthService,
+    private auth: AuthService,
   ) {}
 
-  async login() {
-      this.isLoading = true;
-      this.errorMessage = "";
+  login(): void {
+    this.isLoading = true;
+    this.errorMessage = "";
 
-  try {
-      const { data, error } = await this.supabaseAuth.login(this.identifier, this.password);
-
-      if (error) {
-        this.errorMessage = error.message.includes("Email not confirmed")
-          ? "Por favor, confirme o seu e-mail antes de fazer login."
-          : "Erro ao fazer login. Verifique suas credenciais."
+    this.auth.login(this.identifier, this.password).subscribe({
+      next: () => {
         this.isLoading = false;
-        return;
-      }
-
-      const access = data.session?.access_token;
-      const refresh = data.session?.refresh_token;
-
-      if (!access) {
-          this.errorMessage = "Erro de login: token vazio";
-          this.isLoading = false;
-          return;
-      }
-
-      localStorage.setItem("token", access);
-      if (refresh) {
-          localStorage.setItem("refresh_token", refresh);
-      }
-
-     this.isLoading = false;
-      setTimeout(() => {
-          void this.router.navigate(["/dashboard"]);
-      }, 100);
-
-  } catch (err) {
-      this.errorMessage = "Erro interno no servidor.";
-      this.isLoading = false;
+        void this.router.navigate(["/dashboard"]);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.isLoading = false;
+        this.errorMessage = this.describeError(err);
+      },
+    });
   }
-}
+
+  private describeError(err: HttpErrorResponse): string {
+    if (err.status === 429) return "Muitas tentativas. Aguarde um minuto e tente de novo.";
+    if (err.status === 400 || err.status === 401)
+      return "Erro ao fazer login. Verifique suas credenciais.";
+    return "Não foi possível conectar ao servidor. Tente novamente.";
+  }
 
   navigateToRecovery() {
     void this.router.navigate(["/recovery"]);

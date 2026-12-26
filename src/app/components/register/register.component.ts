@@ -1,8 +1,9 @@
 import { Component } from "@angular/core";
 import { CommonModule, NgOptimizedImage } from "@angular/common";
+import { HttpErrorResponse } from "@angular/common/http";
 import { Router } from "@angular/router";
 import { FormsModule } from "@angular/forms";
-import { SupabaseAuthService } from "@neatnest/services";
+import { AuthService } from "@neatnest/services";
 import { ArrowsComponent, FooterComponent, fadeInOut } from "@neatnest/common";
 
 @Component({
@@ -17,35 +18,35 @@ export class RegisterComponent {
   email = "";
   password = "";
   errorMessage = "";
-  successMessage = "";
   isLoading = false;
 
   constructor(
     private router: Router,
-    private supabaseAuth: SupabaseAuthService,
+    private auth: AuthService,
   ) {}
 
-  async register() {
+  register(): void {
     this.isLoading = true;
     this.errorMessage = "";
-    this.successMessage = "";
 
-    try {
-      const { data, error } = await this.supabaseAuth.signup(this.email, this.password, this.name);
-
-      if (error) {
-        this.errorMessage = "Erro ao registar: " + error.message;
+    this.auth.register(this.name, this.email, this.password).subscribe({
+      next: () => {
         this.isLoading = false;
-        return;
-      }
+        void this.router.navigate(["/dashboard"]);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.isLoading = false;
+        this.errorMessage = this.describeError(err);
+      },
+    });
+  }
 
-      this.successMessage = "Conta criada! Verifique seu e-mail para confirmar.";
-      this.isLoading = false;
-
-    }  catch (err) {
-      this.errorMessage = "Erro interno no servidor.";
-      this.isLoading = false;
-    }
+  private describeError(err: HttpErrorResponse): string {
+    if (err.status === 400) return "Confira o e-mail e use uma senha de pelo menos 8 caracteres.";
+    if (err.status === 403) return err.error?.message ?? "Cadastro fechado.";
+    if (err.status === 409) return "Este e-mail já está cadastrado.";
+    if (err.status === 429) return "Muitas tentativas. Aguarde um minuto e tente de novo.";
+    return "Não foi possível conectar ao servidor. Tente novamente.";
   }
 
   navigateToLogin() {

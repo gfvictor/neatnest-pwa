@@ -27,7 +27,7 @@ A escolha da arquitetura PWA para o frontend do NeatNest foi estratégica. O obj
 
 - **Controle de Inventário**: Gerenciamento centralizado de itens da casa e do trabalho;
 - **Upload Otimizado de Imagens**: Suporte a anexos de fotos dos itens. As imagens enviadas pelo frontend são automaticamente convertidas para `.webp` e otimizadas pelo backend, economizando dados e garantindo carregamento rápido;
-- **Autenticação e Segurança (Supabase Auth)**: Sistema de login robusto e controle de acesso com chaves anônimas baseadas em JWT, permitindo delegar funções complexas à API;
+- **Autenticação e Segurança**: Login próprio na NeatNest API, com senhas protegidas por `scrypt`, JWT de curta duração e sessões renováveis;
 - **Controle de Acesso Baseado em Cargos (RBAC)**: Hierarquia de permissões gerenciadas e refletidas de forma fluida na interface de usuário;
 - **Design Mobile-First**: Interface responsiva projetada especificamente para o uso confortável com apenas um mão em aparelhos móveis.
 
@@ -50,7 +50,7 @@ A escolha da arquitetura PWA para o frontend do NeatNest foi estratégica. O obj
 
 O NeatNest é um sistema Full-Stack divido em dois monolitos modernos:
 - **Frontend (NeatNest PWA) em Angular**: Hospedado de forma estática e global. Responsável pela interação direta com o usuário, cacheamento local e comunicação limpa via REST.
-- **[Backend (NeatNest API) em NestJS](https://github.com/gfvictor/neatnest-api/tree/develop)**: Uma API REST robusta construída em NestJS, hospedada na DigitalOcean App Platform. Ela atua como uma fortaleza para regras de negócio pesadas (ex: conversão de imagens usando `sharp`, persistência no Banco de Dados via Prisma e roteamento de arquivos no Storage do Supabase). Para ver a documentação técnica da API, acesse o repositório.
+- **[Backend (NeatNest API) em NestJS](https://github.com/gfvictor/neatnest-api/tree/develop)**: Uma API REST robusta construída em NestJS, hospedada em servidor próprio com Dokku. Ela atua como uma fortaleza para regras de negócio pesadas (ex: conversão de imagens usando `sharp`, persistência no Banco de Dados via Prisma e roteamento de arquivos no Cloudflare R2). Para ver a documentação técnica da API, acesse o repositório.
 
 ### Sobre o Autor
 
