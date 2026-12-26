@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { Router } from "@angular/router";
 import { ArrowsComponent, FooterComponent, LogoComponent, fadeInOut } from "@neatnest/common";
+import { AuthService } from "@neatnest/services";
 import { environment } from "@neatnest/environments";
 
 @Component({
@@ -21,6 +22,7 @@ export class DashboardComponent {
   constructor(
     private router: Router,
     private http: HttpClient,
+    private auth: AuthService,
   ) {}
 
   async ngOnInit(): Promise<void> {
@@ -71,26 +73,9 @@ export class DashboardComponent {
   logout(): void {
     this.isLoading = true;
 
-    const token = localStorage.getItem("token");
-    if (!token) {
+    this.auth.logout().subscribe(() => {
       this.isLoading = false;
       void this.router.navigate(["/login"]);
-      return;
-    }
-
-    const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
-
-    this.http.post(`${environment.apiUrl}/auth/logout`, {}, { headers }).subscribe({
-      next: () => {
-        localStorage.removeItem("token");
-        this.isLoading = false;
-        void this.router.navigate(["/login"]);
-      },
-      error: () => {
-        localStorage.removeItem("token");
-        this.isLoading = false;
-        void this.router.navigate(["/login"]);
-      },
     });
   }
 }

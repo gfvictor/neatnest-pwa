@@ -81,15 +81,10 @@
           "options": {
             "polyfills": ["zone.js", "zone.js/testing"],
             "tsConfig": "tsconfig.spec.json",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
-            ],
+            "assets": ["src/assets"],
             "styles": [
               "@angular/material/prebuilt-themes/magenta-violet.css",
-              "src/sass/main.scss"
+              "src/scss/main.scss"
             ],
             "scripts": []
           }

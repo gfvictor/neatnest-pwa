@@ -4,6 +4,5 @@ export * from "./household-api.service";
 export * from "./room-api.service";
 export * from "./container-api.service";
 export * from "./object-api.service";
-export * from "./supabase-auth.service";
-export * from "./user-api.service";
+export * from "./auth.service";
 export * from "./search.service";
