@@ -1,5 +1,5 @@
 <div align="center">
-<img alt="NeatNest Logo" height="450" src="/src/assets/logos/neatnest-logo-dark.svg" width="350"/>
+<img alt="NeatNest Logo" height="450" src="/public/assets/logos/neatnest-logo-dark.svg" width="350"/>
 </div>
 
 <div align="center">
@@ -49,8 +49,26 @@ A escolha da arquitetura PWA para o frontend do NeatNest foi estratégica. O obj
 ### Arquitetura e Ecossistema
 
 O NeatNest é um sistema Full-Stack divido em dois monolitos modernos:
-- **Frontend (NeatNest PWA) em Angular**: Hospedado de forma estática e global. Responsável pela interação direta com o usuário, cacheamento local e comunicação limpa via REST.
+- **Frontend (NeatNest PWA) em Next.js e React**: Hospedado de forma estática e global. Responsável pela interação direta com o usuário, cacheamento local e comunicação limpa via REST.
 - **[Backend (NeatNest API) em NestJS](https://github.com/gfvictor/neatnest-api/tree/develop)**: Uma API REST robusta construída em NestJS, hospedada em servidor próprio com Dokku. Ela atua como uma fortaleza para regras de negócio pesadas (ex: conversão de imagens usando `sharp`, persistência no Banco de Dados via Prisma e roteamento de arquivos no Cloudflare R2). Para ver a documentação técnica da API, acesse o repositório.
+
+### Como Rodar
+
+Requer Node.js 22 ou superior. O app abre em `http://localhost:3100`.
+
+```bash
+npm install
+npm run dev
+```
+
+Por padrão o app usa a API de produção. Para apontar para outra, defina `NEXT_PUBLIC_API_URL` em `.env.local` e libere a origem do app no CORS dela.
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run build` | Gera a versão estática em `out` |
+| `npm run lint` / `npm run check-types` | Verifica o código e os tipos |
+| `npm test` | Testes unitários |
+| `npm run test:e2e` | Testes de fluxo em Android e iPhone, com uma API simulada |
 
 ### Sobre o Autor
 
