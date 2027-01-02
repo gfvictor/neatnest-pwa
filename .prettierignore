@@ -1,0 +1,10 @@
+.next
+out
+dist
+node_modules
+package-lock.json
+next-env.d.ts
+public
+README.md
+test-results
+playwright-report
