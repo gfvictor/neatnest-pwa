@@ -1,0 +1,8 @@
+/room/edit/* /room?id=:splat 302
+/room/* /room?id=:splat 302
+/container/edit/* /container?id=:splat 302
+/container/* /container?id=:splat 302
+/object/edit/* /object?id=:splat 302
+/object/* /object?id=:splat 302
+/section/* /section?id=:splat 302
+/recovery /login 302
